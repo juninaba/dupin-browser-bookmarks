@@ -12,10 +12,6 @@ interface Browser {
 
 const BROWSERS: readonly Browser[] = [
 	{ scope: 'chrome', title: 'Chrome' },
-	{ scope: 'brave', title: 'Brave' },
-	{ scope: 'edge', title: 'Edge' },
-	{ scope: 'vivaldi', title: 'Vivaldi' },
-	{ scope: 'chromium', title: 'Chromium' },
 	{ scope: 'dia', title: 'Dia' },
 ];
 

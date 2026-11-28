@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
-	"description": "Search Chrome, Brave, Edge, Vivaldi, Chromium and Dia bookmarks in Dupin",
+	"description": "Search Chrome and Dia bookmarks in Dupin",
 	"keywords": ["dupin-extension"],
 	"dupin": {
 		"title": "Bookmarks",
@@ -17,26 +17,6 @@
 					"kind": "directory",
 					"access": ["read"],
 					"path": "~/Library/Application Support/Google/Chrome"
-				},
-				"brave": {
-					"kind": "directory",
-					"access": ["read"],
-					"path": "~/Library/Application Support/BraveSoftware/Brave-Browser"
-				},
-				"edge": {
-					"kind": "directory",
-					"access": ["read"],
-					"path": "~/Library/Application Support/Microsoft Edge"
-				},
-				"vivaldi": {
-					"kind": "directory",
-					"access": ["read"],
-					"path": "~/Library/Application Support/Vivaldi"
-				},
-				"chromium": {
-					"kind": "directory",
-					"access": ["read"],
-					"path": "~/Library/Application Support/Chromium"
 				},
 				"dia": {
 					"kind": "directory",
