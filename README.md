@@ -10,10 +10,7 @@ dupin ext install github:juninaba/dupin-chromium-bookmarks
 
 If `dupin` isn't on your `PATH`, run `/Applications/Dupin.app/Contents/MacOS/dupin` instead.
 
-Then type `bm` and a space in Dupin, turn **Bookmarks** on, and allow it to read the folder of each browser you use. Dupin asks once for each of these folders that exists on your Mac.
-
-> [!NOTE]
-> Apps such as password managers create these folders for browsers you never installed, so Dupin may ask about a browser you don't use. Deny it; nothing is lost.
+Then type `bm` and a space in Dupin, turn **Bookmarks** on, and allow it to read the folder of each browser you use. Deny access for any browser you don't use.
 
 ## Using it
 
