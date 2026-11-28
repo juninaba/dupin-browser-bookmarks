@@ -1,0 +1,224 @@
+{
+	"fixture": 1,
+	"description": "Lists Chrome's bookmarks under the keyword in the browser's order, each with its folder. Bookmarklets and chrome:// pages are left out, a bookmark without a name shows its address, and Enter opens a bookmark while Copy URL copies it.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"chrome": {
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000101\",\n            \"id\": \"101\",\n            \"name\": \"Dupin\",\n            \"type\": \"url\",\n            \"url\": \"https://dupin.app/\"\n         }, {\n            \"children\": [ {\n               \"date_added\": \"13380000000000000\",\n               \"date_last_used\": \"0\",\n               \"guid\": \"00000000-0000-4000-8000-000000000102\",\n               \"id\": \"102\",\n               \"name\": \"x-ryoppippi/dupin\",\n               \"type\": \"url\",\n               \"url\": \"https://github.com/x-ryoppippi/dupin\"\n            }, {\n               \"children\": [ {\n                  \"date_added\": \"13380000000000000\",\n                  \"date_last_used\": \"0\",\n                  \"guid\": \"00000000-0000-4000-8000-000000000103\",\n                  \"id\": \"103\",\n                  \"name\": \"The Rust Programming Language\",\n                  \"type\": \"url\",\n                  \"url\": \"https://doc.rust-lang.org/book/\"\n               } ],\n               \"date_added\": \"13380000000000000\",\n               \"date_last_used\": \"0\",\n               \"date_modified\": \"13380000000000000\",\n               \"guid\": \"00000000-0000-4000-9000-000000000104\",\n               \"id\": \"104\",\n               \"name\": \"Rust\",\n               \"type\": \"folder\"\n            } ],\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"date_modified\": \"13380000000000000\",\n            \"guid\": \"00000000-0000-4000-9000-000000000105\",\n            \"id\": \"105\",\n            \"name\": \"Dev\",\n            \"type\": \"folder\"\n         }, {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000106\",\n            \"id\": \"106\",\n            \"name\": \"\",\n            \"type\": \"url\",\n            \"url\": \"https://example.com/untitled\"\n         }, {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000107\",\n            \"id\": \"107\",\n            \"name\": \"Dark mode\",\n            \"type\": \"url\",\n            \"url\": \"javascript:document.body.classList.toggle('dark')\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"112\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000108\",\n            \"id\": \"108\",\n            \"name\": \"Settings\",\n            \"type\": \"url\",\n            \"url\": \"chrome://settings/\"\n         }, {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000109\",\n            \"id\": \"109\",\n            \"name\": \"Release\\nnotes\",\n            \"type\": \"url\",\n            \"url\": \"http://example.org/notes?page=1#top\"\n         }, {\n            \"children\": [ {\n               \"date_added\": \"13380000000000000\",\n               \"date_last_used\": \"0\",\n               \"guid\": \"00000000-0000-4000-8000-000000000110\",\n               \"id\": \"110\",\n               \"name\": \"日本語のページ\",\n               \"type\": \"url\",\n               \"url\": \"https://example.jp/\"\n            } ],\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"date_modified\": \"13380000000000000\",\n            \"guid\": \"00000000-0000-4000-9000-000000000111\",\n            \"id\": \"111\",\n            \"name\": \"読みもの\",\n            \"type\": \"folder\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"113\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"114\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"sync_metadata\": \"CiQKIgogIAEoATICCAA6EgoQc2F2ZWQgc3luYyBzdGF0ZRgBIAEqFgoUY2hlY2twb2ludA==\",\n   \"version\": 1\n}\n",
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Person 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+			}
+		}
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://dupin.app/"
+							},
+							{
+								"copy": "https://dupin.app/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000101",
+						"keywords": [
+							"dupin.app"
+						],
+						"section": "Chrome",
+						"subtitle": "dupin.app/",
+						"title": "Dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Dev"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://github.com/x-ryoppippi/dupin"
+							},
+							{
+								"copy": "https://github.com/x-ryoppippi/dupin",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000102",
+						"keywords": [
+							"github.com"
+						],
+						"section": "Chrome",
+						"subtitle": "github.com/x-ryoppippi/dupin",
+						"title": "x-ryoppippi/dupin"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Dev/Rust"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://doc.rust-lang.org/book/"
+							},
+							{
+								"copy": "https://doc.rust-lang.org/book/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000103",
+						"keywords": [
+							"doc.rust-lang.org"
+						],
+						"section": "Chrome",
+						"subtitle": "doc.rust-lang.org/book/",
+						"title": "The Rust Programming Language"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://example.com/untitled"
+							},
+							{
+								"copy": "https://example.com/untitled",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000106",
+						"keywords": [
+							"example.com"
+						],
+						"section": "Chrome",
+						"subtitle": "example.com/untitled",
+						"title": "example.com/untitled"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Other bookmarks"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "http://example.org/notes?page=1#top"
+							},
+							{
+								"copy": "http://example.org/notes?page=1#top",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000109",
+						"keywords": [
+							"example.org"
+						],
+						"section": "Chrome",
+						"subtitle": "example.org/notes?page=1#top",
+						"title": "Release notes"
+					},
+					{
+						"accessories": [
+							{
+								"text": "読みもの"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://example.jp/"
+							},
+							{
+								"copy": "https://example.jp/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000110",
+						"keywords": [
+							"example.jp"
+						],
+						"section": "Chrome",
+						"subtitle": "example.jp/",
+						"title": "日本語のページ"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"query": "rust",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Dev/Rust"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://doc.rust-lang.org/book/"
+							},
+							{
+								"copy": "https://doc.rust-lang.org/book/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000103",
+						"keywords": [
+							"doc.rust-lang.org"
+						],
+						"subtitle": "doc.rust-lang.org/book/",
+						"title": "The Rust Programming Language"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "open",
+			"expect": {
+				"effect": {
+					"url": "https://doc.rust-lang.org/book/"
+				}
+			}
+		},
+		{
+			"activate": "Copy URL",
+			"expect": {
+				"effect": {
+					"copy": "https://doc.rust-lang.org/book/"
+				}
+			}
+		}
+	]
+}

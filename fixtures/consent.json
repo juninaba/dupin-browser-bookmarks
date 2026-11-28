@@ -1,0 +1,69 @@
+{
+	"fixture": 1,
+	"description": "Lists the browsers Dupin may read: Chrome still waits for consent, which Dupin asks for under the keyword, and Vivaldi was denied, so only Brave's bookmarks show.",
+	"environment": {
+		"now": "2026-01-01T09:00:00Z",
+		"seed": 1,
+		"locale": "en-GB",
+		"timeZone": "UTC",
+		"theme": "dark",
+		"window": {
+			"width": 680,
+			"scale": 2
+		}
+	},
+	"replies": {
+		"files": {
+			"brave": {
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000135\",\n            \"id\": \"135\",\n            \"name\": \"Brave bookmark\",\n            \"type\": \"url\",\n            \"url\": \"https://brave.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"136\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"137\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"138\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Person 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+			},
+			"chrome": {
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000131\",\n            \"id\": \"131\",\n            \"name\": \"Chrome bookmark\",\n            \"type\": \"url\",\n            \"url\": \"https://chrome.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"132\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"133\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"134\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Person 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+			},
+			"vivaldi": {
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000139\",\n            \"id\": \"139\",\n            \"name\": \"Vivaldi bookmark\",\n            \"type\": \"url\",\n            \"url\": \"https://vivaldi.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"140\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"141\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"142\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Person 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+			}
+		},
+		"consent": {
+			"files:chrome": "pending",
+			"files:vivaldi": "deny"
+		}
+	},
+	"steps": [
+		{
+			"query": "",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://brave.example/"
+							},
+							{
+								"copy": "https://brave.example/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "brave/Default/Bookmarks/00000000-0000-4000-8000-000000000135",
+						"keywords": [
+							"brave.example"
+						],
+						"section": "Brave",
+						"subtitle": "brave.example/",
+						"title": "Brave bookmark"
+					}
+				],
+				"selected": 0
+			}
+		}
+	]
+}
