@@ -1,11 +1,11 @@
-# Chromium Bookmarks for Dupin
+# Browser Bookmarks for Dupin
 
 Search the bookmarks of Chrome, Brave, Edge, Vivaldi, Chromium and Dia from [Dupin](https://dupin.app). Type `bm`, a space and part of a bookmark's name or site, then press Enter to open it. Bookmarks also show up in Dupin's main search, after apps.
 
 ## Install
 
 ```sh
-dupin ext install github:juninaba/dupin-chromium-bookmarks
+dupin ext install github:juninaba/dupin-browser-bookmarks
 ```
 
 If `dupin` isn't on your `PATH`, run `/Applications/Dupin.app/Contents/MacOS/dupin` instead.
