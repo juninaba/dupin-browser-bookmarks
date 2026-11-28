@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Lists Chrome bookmarks while Dia waits for consent.",
+	"description": "Lists the default Chrome profile's bookmarks when storage is denied and Dia waits for consent.",
 	"environment": {
 		"now": "2026-01-01T09:00:00Z",
 		"seed": 1,
@@ -16,7 +16,7 @@
 		"files": {
 			"chrome": {
 				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000131\",\n            \"id\": \"131\",\n            \"name\": \"Chrome bookmark\",\n            \"type\": \"url\",\n            \"url\": \"https://chrome.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"132\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"133\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"134\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
-				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Person 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"name\":\"Person 1\"},\"Profile 1\":{\"name\":\"Person 2\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\",\"Profile 1\"]}}"
 			},
 			"dia": {
 				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000127\",\n            \"id\": \"127\",\n            \"name\": \"Dia\",\n            \"type\": \"url\",\n            \"url\": \"https://www.diabrowser.com/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"128\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"129\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"130\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
@@ -24,7 +24,8 @@
 			}
 		},
 		"consent": {
-			"files:dia": "pending"
+			"files:dia": "pending",
+			"storage": "deny"
 		}
 	},
 	"steps": [
@@ -33,9 +34,25 @@
 			"expect": {
 				"rows": [
 					{
+						"actions": [
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
+							}
+						],
+						"id": "#0",
+						"title": "Select Chrome Profile"
+					},
+					{
 						"accessories": [
 							{
 								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Chrome · Person 1"
 							}
 						],
 						"actions": [
@@ -46,13 +63,20 @@
 							{
 								"copy": "https://chrome.example/",
 								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
 							}
 						],
 						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000131",
 						"keywords": [
 							"chrome.example"
 						],
-						"section": "Chrome",
+						"section": "Chrome · Person 1",
 						"subtitle": "chrome.example/",
 						"title": "Chrome bookmark"
 					}

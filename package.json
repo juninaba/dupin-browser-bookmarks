@@ -11,7 +11,9 @@
 		"icon": "sf:bookmark",
 		"main": "src/main.ts",
 		"defaultSearch": true,
+		"emptyQuery": true,
 		"capabilities": {
+			"storage": { "quotaBytes": 1024 },
 			"files": {
 				"chrome": {
 					"kind": "directory",
