@@ -1,6 +1,6 @@
 # Browser Bookmarks for Dupin
 
-Search the bookmarks of Chrome, Brave, Edge, Vivaldi, Chromium and Dia from [Dupin](https://dupin.app). Type `bm`, a space and part of a bookmark's name or site, then press Enter to open it. Bookmarks also show up in Dupin's main search, after apps.
+Search Chrome and Dia bookmarks from [Dupin](https://dupin.app). Type `bm`, a space and part of a bookmark's name or site, then press Enter to open it. Bookmarks also show up in Dupin's main search, after apps.
 
 ## Install
 
@@ -21,14 +21,10 @@ Then type `bm` and a space in Dupin, turn **Bookmarks** on, and allow it to read
 
 ## What it reads
 
-| Browser  | Folder                                                     |
-| -------- | ---------------------------------------------------------- |
-| Chrome   | `~/Library/Application Support/Google/Chrome`              |
-| Brave    | `~/Library/Application Support/BraveSoftware/Brave-Browser` |
-| Edge     | `~/Library/Application Support/Microsoft Edge`             |
-| Vivaldi  | `~/Library/Application Support/Vivaldi`                    |
-| Chromium | `~/Library/Application Support/Chromium`                   |
-| Dia      | `~/Library/Application Support/Dia/User Data`              |
+| Browser | Folder                                        |
+| ------- | --------------------------------------------- |
+| Chrome  | `~/Library/Application Support/Google/Chrome` |
+| Dia     | `~/Library/Application Support/Dia/User Data` |
 
 In each folder it reads `Local State` for the list of profiles, then each profile's `Bookmarks` and `AccountBookmarks`, where Chrome keeps the bookmarks saved to your Google Account. It can only read, and it has no network access, so nothing it reads leaves your Mac.
 
@@ -38,7 +34,6 @@ In each folder it reads `Local State` for the list of profiles, then each profil
 - A bookmark opens in your default browser, not necessarily the one it came from.
 - Dupin reads the first 2 MiB of each bookmarks file, about 4,000 bookmarks; the rest of a larger file is left out. It holds up to 10,000 bookmarks in all.
 - A change in your browser can take a minute to show up.
-- Arc and Safari aren't supported.
 
 ## Develop
 
