@@ -1,5 +1,5 @@
 {
-	"name": "chromium-bookmarks",
+	"name": "browser-bookmarks",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
