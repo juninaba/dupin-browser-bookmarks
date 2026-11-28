@@ -14,9 +14,10 @@ Then type `bm` and a space in Dupin, turn **Bookmarks** on, and allow it to read
 
 ## Using it
 
-- `bm` and a space lists every bookmark, under the browser and profile it comes from.
+- `bm` and a space lists bookmarks from the selected Chrome profile and all Dia profiles.
 - Typing finds bookmarks by name, and by site, such as `github`.
 - Enter opens the bookmark in your default browser. → or ⌘K offers **Copy URL**.
+- With multiple Chrome profiles, press ⌘Enter on a bookmark or choose **Select Chrome Profile** from ⌘K. The same option appears when the `bm` search field is empty. Allow the extension's storage permission to switch profiles and remember your selection. Before you choose one, Dupin searches Chrome's `Default` profile if present, or the first profile Chrome lists.
 - Each row shows the folder the bookmark is in, and, when you have more than one browser or profile, which one.
 
 ## What it reads
@@ -26,7 +27,7 @@ Then type `bm` and a space in Dupin, turn **Bookmarks** on, and allow it to read
 | Chrome  | `~/Library/Application Support/Google/Chrome` |
 | Dia     | `~/Library/Application Support/Dia/User Data` |
 
-In each folder it reads `Local State` for the list of profiles, then each profile's `Bookmarks` and `AccountBookmarks`, where Chrome keeps the bookmarks saved to your Google Account. It can only read, and it has no network access, so nothing it reads leaves your Mac.
+In each folder it reads `Local State` for the list of profiles, then `Bookmarks` and `AccountBookmarks` for the profiles it searches. Chrome keeps bookmarks saved to your Google Account in `AccountBookmarks`. Browser files are read-only, and Dupin stores your Chrome profile selection on this Mac.
 
 ## Limits
 

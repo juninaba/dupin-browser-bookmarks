@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Lists every profile's bookmarks, and Chrome's account bookmarks, under the browser and profile they come from, each tagged with it. A bookmark is also found by its site.",
+	"description": "Searches the selected Chrome profile, keeping local and account bookmarks together. Switching profiles saves the selection and updates the same search. Dia stays available.",
 	"environment": {
 		"now": "2026-01-01T09:00:00Z",
 		"seed": 1,
@@ -16,7 +16,7 @@
 		"files": {
 			"chrome": {
 				"Default/AccountBookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000119\",\n            \"id\": \"119\",\n            \"name\": \"Saved to the account\",\n            \"type\": \"url\",\n            \"url\": \"https://account.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"120\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"121\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"122\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"sync_metadata\": \"CiQKIgogIAEoATICCAA6EgoQc2F2ZWQgc3luYyBzdGF0ZRgBIAEqFgoUY2hlY2twb2ludA==\",\n   \"version\": 1\n}\n",
-				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000115\",\n            \"id\": \"115\",\n            \"name\": \"Only on this Mac\",\n            \"type\": \"url\",\n            \"url\": \"https://local.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"116\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"117\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"118\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000115\",\n            \"id\": \"115\",\n            \"name\": \"Only on this Mac\",\n            \"type\": \"url\",\n            \"url\": \"https://github.com/personal/wiki\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"116\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"117\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"118\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
 				"Local State": "{\"browser\":{\"last_window_title\":\"{ not the profile }\"},\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Personal\"},\"Profile 1\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"gaia_name\":\"Brace } and \\\" quote\",\"is_using_default_name\":false,\"name\":\"Work\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\",\"Profile 1\"]},\"variations_compressed_seed\":\"H4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAAH4sIAAAAAAAA\"}",
 				"Profile 1/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"00000000-0000-4000-8000-000000000123\",\n            \"id\": \"123\",\n            \"name\": \"Team wiki\",\n            \"type\": \"url\",\n            \"url\": \"https://github.com/acme/wiki/wiki\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"124\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"125\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"126\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n"
 			},
@@ -32,6 +32,19 @@
 			"expect": {
 				"rows": [
 					{
+						"actions": [
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
+							}
+						],
+						"id": "#0",
+						"title": "Select Chrome Profile"
+					},
+					{
 						"accessories": [
 							{
 								"text": "Bookmarks bar"
@@ -43,19 +56,26 @@
 						"actions": [
 							{
 								"title": "Open URL",
-								"url": "https://local.example/"
+								"url": "https://github.com/personal/wiki"
 							},
 							{
-								"copy": "https://local.example/",
+								"copy": "https://github.com/personal/wiki",
 								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
 							}
 						],
 						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000115",
 						"keywords": [
-							"local.example"
+							"github.com"
 						],
 						"section": "Chrome · Personal",
-						"subtitle": "local.example/",
+						"subtitle": "github.com/personal/wiki",
 						"title": "Only on this Mac"
 					},
 					{
@@ -75,6 +95,13 @@
 							{
 								"copy": "https://account.example/",
 								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
 							}
 						],
 						"id": "chrome/Default/AccountBookmarks/00000000-0000-4000-8000-000000000119",
@@ -84,33 +111,6 @@
 						"section": "Chrome · Personal",
 						"subtitle": "account.example/",
 						"title": "Saved to the account"
-					},
-					{
-						"accessories": [
-							{
-								"text": "Bookmarks bar"
-							},
-							{
-								"tag": "Chrome · Work"
-							}
-						],
-						"actions": [
-							{
-								"title": "Open URL",
-								"url": "https://github.com/acme/wiki/wiki"
-							},
-							{
-								"copy": "https://github.com/acme/wiki/wiki",
-								"title": "Copy URL"
-							}
-						],
-						"id": "chrome/Profile 1/Bookmarks/00000000-0000-4000-8000-000000000123",
-						"keywords": [
-							"github.com"
-						],
-						"section": "Chrome · Work",
-						"subtitle": "github.com/acme/wiki/wiki",
-						"title": "Team wiki"
 					},
 					{
 						"accessories": [
@@ -129,6 +129,13 @@
 							{
 								"copy": "https://www.diabrowser.com/",
 								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
 							}
 						],
 						"id": "dia/Default/Bookmarks/00000000-0000-4000-8000-000000000127",
@@ -153,6 +160,109 @@
 								"text": "Bookmarks bar"
 							},
 							{
+								"tag": "Chrome · Personal"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://github.com/personal/wiki"
+							},
+							{
+								"copy": "https://github.com/personal/wiki",
+								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
+							}
+						],
+						"id": "chrome/Default/Bookmarks/00000000-0000-4000-8000-000000000115",
+						"keywords": [
+							"github.com"
+						],
+						"subtitle": "github.com/personal/wiki",
+						"title": "Only on this Mac"
+					}
+				],
+				"selected": 0
+			}
+		},
+		{
+			"activate": "Select Chrome Profile",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "selectChromeProfile",
+						"data": null
+					}
+				},
+				"rows": [
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "setChromeProfile",
+									"data": "Default"
+								},
+								"title": "Select Profile"
+							}
+						],
+						"icon": "sf:checkmark",
+						"id": "Default",
+						"subtitle": "Default",
+						"title": "Personal"
+					},
+					{
+						"actions": [
+							{
+								"run": {
+									"action": "setChromeProfile",
+									"data": "Profile 1"
+								},
+								"title": "Select Profile"
+							}
+						],
+						"id": "Profile 1",
+						"subtitle": "Profile 1",
+						"title": "Work"
+					}
+				],
+				"selected": 0,
+				"view": {
+					"depth": 1,
+					"name": "chromeProfiles",
+					"title": "Select Chrome Profile",
+					"type": "list"
+				}
+			}
+		},
+		{
+			"select": 1,
+			"expect": {
+				"selected": 1
+			}
+		},
+		{
+			"activate": "Select Profile",
+			"expect": {
+				"effect": {
+					"run": {
+						"action": "setChromeProfile",
+						"data": "Profile 1"
+					}
+				},
+				"invalidated": true,
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
 								"tag": "Chrome · Work"
 							}
 						],
@@ -164,6 +274,13 @@
 							{
 								"copy": "https://github.com/acme/wiki/wiki",
 								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
 							}
 						],
 						"id": "chrome/Profile 1/Bookmarks/00000000-0000-4000-8000-000000000123",
@@ -172,6 +289,50 @@
 						],
 						"subtitle": "github.com/acme/wiki/wiki",
 						"title": "Team wiki"
+					}
+				],
+				"selected": 0,
+				"storage": [
+					"Profile 1"
+				]
+			}
+		},
+		{
+			"query": "dia",
+			"expect": {
+				"rows": [
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
+								"tag": "Dia"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://www.diabrowser.com/"
+							},
+							{
+								"copy": "https://www.diabrowser.com/",
+								"title": "Copy URL"
+							},
+							{
+								"run": {
+									"action": "selectChromeProfile",
+									"data": null
+								},
+								"title": "Select Chrome Profile"
+							}
+						],
+						"id": "dia/Default/Bookmarks/00000000-0000-4000-8000-000000000127",
+						"keywords": [
+							"diabrowser.com"
+						],
+						"subtitle": "www.diabrowser.com/",
+						"title": "Dia"
 					}
 				],
 				"selected": 0

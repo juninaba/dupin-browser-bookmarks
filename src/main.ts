@@ -1,5 +1,5 @@
-import { DupinError, files } from 'dupin';
-import type { CatalogueItem, ItemsContext, ItemsResult } from 'dupin';
+import { DupinError, files, items as catalogue, storage } from 'dupin';
+import type { Actions, CatalogueItem, ItemAction, ItemsContext, ItemsResult, Search, Views } from 'dupin';
 import { bookmarkTree, parseBookmarks, parseProfiles } from './chromium.ts';
 import type { Bookmark, Profile } from './chromium.ts';
 import { address, host, oneLine, truncate, utf8Length } from './text.ts';
@@ -10,10 +10,17 @@ interface Browser {
 	title: string;
 }
 
+const CHROME: Browser = { scope: 'chrome', title: 'Chrome' };
 const BROWSERS: readonly Browser[] = [
-	{ scope: 'chrome', title: 'Chrome' },
+	CHROME,
 	{ scope: 'dia', title: 'Dia' },
 ];
+
+const SELECT_CHROME_PROFILE: ItemAction = {
+	title: 'Select Chrome Profile',
+	run: 'selectChromeProfile',
+	alternate: true,
+};
 
 /** A profile's bookmarks on this Mac, then those Chrome keeps in the signed-in account. */
 const BOOKMARK_FILES = ['Bookmarks', 'AccountBookmarks'];
@@ -50,11 +57,44 @@ interface Cursor {
 	bytes: number;
 }
 
-/** The bookmarks of every profile of every browser Dupin may read, in parts of 500. */
+export const search: Search = async (query) => {
+	if (query || (await profilesOf(CHROME)).length < 2) return [];
+	return [{ title: SELECT_CHROME_PROFILE.title, actions: [SELECT_CHROME_PROFILE] }];
+};
+
+export const views: Views = {
+	async chromeProfiles({ query }) {
+		const profiles = await profilesOf(CHROME);
+		const selected = await selectedChromeProfile(profiles);
+		const match = query.trim().toLowerCase();
+		return profiles
+			.filter(({ name, dir }) => name.toLowerCase().includes(match) || dir.toLowerCase().includes(match))
+			.map(({ name, dir }) => ({
+				id: dir,
+				title: truncate(name || dir, 512),
+				subtitle: dir,
+				icon: dir === selected?.dir ? 'sf:checkmark' : undefined,
+				actions: [{ title: 'Select Profile', run: 'setChromeProfile', data: dir }],
+			}));
+	},
+};
+
+export const actions: Actions = {
+	selectChromeProfile: () => ({ type: 'push', view: 'chromeProfiles', title: SELECT_CHROME_PROFILE.title }),
+	async setChromeProfile(dir) {
+		await storage.put(dir, { key: 'chrome-profile' });
+		catalogue.invalidate();
+		return { type: 'pop' };
+	},
+};
+
+/** The bookmarks of the selected Chrome profile and every Dia profile, in parts of 500. */
 export async function items(ctx: ItemsContext): Promise<ItemsResult> {
 	const resume = ctx.reason === 'more' ? readCursor(ctx.cursor) : null;
-	const sources = await discover();
-	const tagged = new Set(sources.map((source) => source.label)).size > 1;
+	const chromeProfiles = await profilesOf(CHROME);
+	const canSwitchChromeProfile = chromeProfiles.length > 1;
+	const sources = await discover(chromeProfiles);
+	const tagged = canSwitchChromeProfile || new Set(sources.map((source) => source.label)).size > 1;
 	const part: CatalogueItem[] = [];
 	let partBytes = 0;
 	let total = resume?.items ?? 0;
@@ -71,7 +111,7 @@ export async function items(ctx: ItemsContext): Promise<ItemsResult> {
 			start = resume.index;
 		}
 		for (let index = start; index < read.bookmarks.length; index++) {
-			const item = row(source, read.bookmarks[index], tagged);
+			const item = row(source, read.bookmarks[index], tagged, canSwitchChromeProfile);
 			const bytes = utf8Length(JSON.stringify(item));
 			if (total >= MAX_ITEMS || totalBytes + bytes > MAX_BYTES) {
 				return answer(resume, part, null, TTL_SECONDS);
@@ -115,13 +155,28 @@ function readCursor(cursor: string | null): Cursor | null {
 	}
 }
 
-/** Every bookmark file of every profile, of the browsers this Mac has and Dupin may read. */
-async function discover(): Promise<Source[]> {
+async function selectedChromeProfile(profiles: Profile[]): Promise<Profile | undefined> {
+	if (profiles.length < 2) return profiles[0];
+	try {
+		const [saved] = (await storage.list({ limit: 1 })).records;
+		const selected = profiles.find(({ dir }) => dir === saved?.data);
+		if (selected) return selected;
+	} catch (error) {
+		if (!(error instanceof DupinError)) throw error;
+	}
+	return profiles.find(({ dir }) => dir === 'Default') ?? profiles[0];
+}
+
+/** The bookmark files of the profiles included in search. */
+async function discover(chromeProfiles: Profile[]): Promise<Source[]> {
+	const selected = await selectedChromeProfile(chromeProfiles);
 	const sources: Source[] = [];
 	for (const browser of BROWSERS) {
-		const profiles = await profilesOf(browser);
+		const isChrome = browser === CHROME;
+		const profiles = isChrome ? (selected ? [selected] : []) : await profilesOf(browser);
+		const multiple = (isChrome ? chromeProfiles : profiles).length > 1;
 		for (const profile of profiles) {
-			const named = profiles.length > 1 ? `${browser.title} · ${profile.name || profile.dir}` : browser.title;
+			const named = multiple ? `${browser.title} · ${profile.name || profile.dir}` : browser.title;
 			const label = truncate(named, 64);
 			for (const file of BOOKMARK_FILES) {
 				const path = `${profile.dir}/${file}`;
@@ -172,7 +227,7 @@ async function readTree(source: Source): Promise<{ tree: string; version: string
 	}
 }
 
-function row(source: Source, bookmark: Bookmark, tagged: boolean): CatalogueItem {
+function row(source: Source, bookmark: Bookmark, tagged: boolean, canSwitchChromeProfile: boolean): CatalogueItem {
 	const shown = address(bookmark.url);
 	const item: CatalogueItem = {
 		id: `${source.key}/${bookmark.id}`,
@@ -180,7 +235,10 @@ function row(source: Source, bookmark: Bookmark, tagged: boolean): CatalogueItem
 		subtitle: truncate(shown, 256),
 		url: bookmark.url,
 		section: source.label,
-		actions: [{ title: 'Copy URL', copy: bookmark.url }],
+		actions: [
+			{ title: 'Copy URL', copy: bookmark.url },
+			...(canSwitchChromeProfile ? [SELECT_CHROME_PROFILE] : []),
+		],
 	};
 	const site = host(bookmark.url);
 	if (site && utf8Length(site) <= 64) item.keywords = [site];
