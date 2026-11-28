@@ -51,8 +51,10 @@ export function parseBookmarks(tree: string): Bookmark[] | null {
 	const roots = isNode(data.roots) ? data.roots : data;
 	const found: Bookmark[] = [];
 	const seen = new Set<string>();
-	for (const root of Object.values(roots)) {
-		if (isNode(root)) collect(root, [], oneLine(text(root.name)), found, seen);
+	for (const [key, root] of Object.entries(roots)) {
+		// Vivaldi keeps the bookmarks you delete in a `trash` root.
+		if (key === 'trash' || !isNode(root)) continue;
+		collect(root, [], oneLine(text(root.name)), found, seen);
 	}
 	return found;
 }

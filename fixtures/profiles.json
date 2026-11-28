@@ -1,6 +1,6 @@
 {
 	"fixture": 1,
-	"description": "Lists every profile's bookmarks, and Chrome's account bookmarks, under the browser and profile they come from, each tagged with it. A bookmark is also found by its site.",
+	"description": "Lists every profile's bookmarks, and Chrome's account bookmarks, under the browser and profile they come from, each tagged with it. A bookmark is also found by its site, and what Vivaldi keeps in its Trash is left out.",
 	"environment": {
 		"now": "2026-01-01T09:00:00Z",
 		"seed": 1,
@@ -26,6 +26,10 @@
 			},
 			"edge": {
 				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Profile 1\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
+			},
+			"vivaldi": {
+				"Default/Bookmarks": "{\n   \"checksum\": \"0123456789abcdef0123456789abcdef\",\n   \"roots\": {\n      \"bookmark_bar\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"6f0d6f52-6c9a-4d8e-9a4b-0c1f2d3e4f50\",\n            \"id\": \"101\",\n            \"name\": \"Vivaldi\",\n            \"type\": \"url\",\n            \"url\": \"https://vivaldi.com/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"0bc5d13f-2cba-5d74-951f-3f233fe6c908\",\n         \"id\": \"103\",\n         \"name\": \"Bookmarks bar\",\n         \"type\": \"folder\"\n      },\n      \"other\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"82b081ec-3dd3-529c-8475-ab6c344590dd\",\n         \"id\": \"104\",\n         \"name\": \"Other bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"synced\": {\n         \"children\": [  ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"4cf2e351-0e85-532b-bb37-df045d8f8d0f\",\n         \"id\": \"105\",\n         \"name\": \"Mobile bookmarks\",\n         \"type\": \"folder\"\n      },\n      \"trash\": {\n         \"children\": [ {\n            \"date_added\": \"13380000000000000\",\n            \"date_last_used\": \"0\",\n            \"guid\": \"6f0d6f52-6c9a-4d8e-9a4b-0c1f2d3e4f51\",\n            \"id\": \"102\",\n            \"name\": \"Deleted in Vivaldi\",\n            \"type\": \"url\",\n            \"url\": \"https://deleted.example/\"\n         } ],\n         \"date_added\": \"13380000000000000\",\n         \"date_last_used\": \"0\",\n         \"date_modified\": \"13380000000000000\",\n         \"guid\": \"5ad3ad43-a3b8-4d1d-9a39-2c1e4ba6f3a1\",\n         \"id\": \"106\",\n         \"name\": \"Trash\",\n         \"type\": \"folder\"\n      }\n   },\n   \"version\": 1\n}\n",
+				"Local State": "{\"profile\":{\"info_cache\":{\"Default\":{\"avatar_icon\":\"chrome://theme/IDR_PROFILE_AVATAR_26\",\"is_using_default_name\":false,\"name\":\"Vivaldi\"}},\"last_used\":\"Default\",\"profiles_order\":[\"Default\"]}}"
 			}
 		}
 	},
@@ -121,6 +125,33 @@
 								"text": "Bookmarks bar"
 							},
 							{
+								"tag": "Vivaldi"
+							}
+						],
+						"actions": [
+							{
+								"title": "Open URL",
+								"url": "https://vivaldi.com/"
+							},
+							{
+								"copy": "https://vivaldi.com/",
+								"title": "Copy URL"
+							}
+						],
+						"id": "vivaldi/Default/Bookmarks/6f0d6f52-6c9a-4d8e-9a4b-0c1f2d3e4f50",
+						"keywords": [
+							"vivaldi.com"
+						],
+						"section": "Vivaldi",
+						"subtitle": "vivaldi.com/",
+						"title": "Vivaldi"
+					},
+					{
+						"accessories": [
+							{
+								"text": "Bookmarks bar"
+							},
+							{
 								"tag": "Dia"
 							}
 						],
@@ -178,6 +209,12 @@
 					}
 				],
 				"selected": 0
+			}
+		},
+		{
+			"query": "deleted",
+			"expect": {
+				"rows": []
 			}
 		}
 	]
